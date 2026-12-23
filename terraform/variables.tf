@@ -49,9 +49,9 @@ variable "rds_engine" {
 }
 
 variable "rds_engine_version" {
-  description = "Engine version for the RDS database"
+  description = "Major or exact engine version for the RDS database (latest available minor version is resolved via data source)"
   type        = string
-  default     = "16.3"
+  default     = "16"
 }
 
 variable "rds_instance_class" {

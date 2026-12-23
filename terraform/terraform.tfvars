@@ -14,7 +14,7 @@ private_subnets = ["10.0.10.0/24", "10.0.11.0/24"]
 
 # RDS PostgreSQL Data Source
 rds_engine                = "postgres"
-rds_engine_version        = "16.3"
+rds_engine_version        = "16"
 rds_instance_class        = "db.t4g.micro"
 rds_db_name               = "payments"
 rds_master_username       = "dbadmin"

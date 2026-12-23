@@ -289,6 +289,13 @@ module "rds_sg" {
   tags = local.common_tags
 }
 
+# Resolve the latest available RDS minor version and parameter group family in the target region
+data "aws_rds_engine_version" "rds" {
+  engine  = var.rds_engine
+  version = var.rds_engine_version
+  latest  = true
+}
+
 # 5d. RDS Database Instance via Reusable RDS Module
 module "rds" {
   source = "./modules/rds"
@@ -296,7 +303,7 @@ module "rds" {
   identifier              = "${local.name_prefix}-db"
   db_name                 = var.rds_db_name
   engine                  = var.rds_engine
-  engine_version          = var.rds_engine_version
+  engine_version          = data.aws_rds_engine_version.rds.version_actual
   instance_class          = var.rds_instance_class
   allocated_storage       = var.rds_allocated_storage
   max_allocated_storage   = var.rds_max_allocated_storage
@@ -316,7 +323,7 @@ module "rds" {
   vpc_security_group_ids = [module.rds_sg.id]
 
   parameter_group_name   = "${local.name_prefix}-pg"
-  parameter_group_family = "postgres16"
+  parameter_group_family = data.aws_rds_engine_version.rds.parameter_group_family
   parameters             = []
 
   tags = merge(
